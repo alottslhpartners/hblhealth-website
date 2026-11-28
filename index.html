@@ -286,7 +286,7 @@ input:focus,select:focus,textarea:focus{outline:3px solid var(--focus);outline-o
     </div>
     <figure class="hpic">
       <div class="field">
-        <svg viewBox="0 0 400 400" role="img" aria-label="The enterprise revenue cycle drawn as a circular wheat field in four plots: health plan, pharmacy, denials and drug programs, with HBL at the center pivot">
+        <svg viewBox="0 0 400 400" role="img" aria-label="The enterprise revenue cycle drawn as a circular wheat field in four plots: health plan, denials, pharmacy and drug programs, with HBL at the center pivot">
           <defs>
             <pattern id="r0" width="12" height="12" patternUnits="userSpaceOnUse"><rect width="12" height="4.5" fill="#d4a937"/></pattern>
             <pattern id="r90" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(90)"><rect width="12" height="4.5" fill="#d4a937"/></pattern>
@@ -309,8 +309,8 @@ input:focus,select:focus,textarea:focus{outline:3px solid var(--focus);outline-o
           <use href="#sheaf" x="161" y="156" width="78" height="78" color="#d4a937"/>
         </svg>
         <span class="plot" style="left:29%;top:29%">Health plan</span>
-        <span class="plot" style="left:71%;top:29%">Pharmacy</span>
-        <span class="plot" style="left:71%;top:71%">Denials</span>
+        <span class="plot" style="left:71%;top:29%">Denials</span>
+        <span class="plot" style="left:71%;top:71%">Pharmacy</span>
         <span class="plot" style="left:29%;top:71%">Drug programs</span>
       </div>
     </figure>
@@ -342,15 +342,16 @@ input:focus,select:focus,textarea:focus{outline:3px solid var(--focus);outline-o
         </ul>
       </div>
       <div>
-        <div class="ahead"><svg class="glyph" aria-hidden="true" style="transform:rotate(90deg)"><use href="#q"/></svg><h3 class="tag gd">Pharmacy</h3></div>
-        <p class="aud">For hospital and health-system pharmacies</p>
-        <p class="plead"><b>Institutional pharmacy compliance and operations.</b> We find the gaps before a DEA inspection or an accreditation survey does.</p>
+        <div class="ahead"><svg class="glyph" aria-hidden="true" style="transform:rotate(90deg)"><use href="#q"/></svg><h3 class="tag gd">Denials</h3></div>
+        <p class="aud">For hospitals and health systems, including rural and critical access hospitals</p>
+        <p class="plead"><b>Denial management practices, reviewed end to end.</b> Fewer claims denied, and more of the denied ones won back.</p>
         <ul class="svc">
-          <li><h4>Controlled substances</h4><p>Recordkeeping, inventory reconciliation and diversion monitoring, checked against DEA and state requirements.</p></li>
-          <li><h4>Survey readiness</h4><p>Medication-use policies and day-to-day practice reviewed against accreditation and state board of pharmacy standards.</p></li>
-          <li><h4>Operations and drug spend</h4><p>Purchasing, inventory and waste reviewed to lower drug spend without disrupting patient care.</p></li>
+          <li><h4>Patterns and root causes</h4><p>Denials sorted by payer, service and reason, with the dollars behind each pattern.</p></li>
+          <li><h4>Prevention and appeals</h4><p>Front-end eligibility, authorization and documentation checks, plus appeal workflows that recover revenue.</p></li>
         </ul>
       </div>
+    </div>
+    
       <div>
         <div class="ahead"><svg class="glyph" aria-hidden="true" style="transform:rotate(270deg)"><use href="#q"/></svg><h3 class="tag gd">Drug programs</h3></div>
         <p class="aud">For hospitals, cancer centers and health systems</p>
@@ -361,16 +362,15 @@ input:focus,select:focus,textarea:focus{outline:3px solid var(--focus);outline-o
         </ul>
       </div>
       <div>
-        <div class="ahead"><svg class="glyph" aria-hidden="true" style="transform:rotate(180deg)"><use href="#q"/></svg><h3 class="tag nv">Denials</h3></div>
-        <p class="aud">For hospitals and health systems, including rural and critical access hospitals</p>
-        <p class="plead"><b>Denial management practices, reviewed end to end.</b> Fewer claims denied, and more of the denied ones won back.</p>
+        <div class="ahead"><svg class="glyph" aria-hidden="true" style="transform:rotate(180deg)"><use href="#q"/></svg><h3 class="tag nv">Pharmacy</h3></div>
+        <p class="aud">For hospital and health-system pharmacies</p>
+        <p class="plead"><b>Institutional pharmacy compliance and operations.</b> We find the gaps before a DEA inspection or an accreditation survey does.</p>
         <ul class="svc">
-          <li><h4>Patterns and root causes</h4><p>Denials sorted by payer, service and reason, with the dollars behind each pattern.</p></li>
-          <li><h4>Prevention and appeals</h4><p>Front-end eligibility, authorization and documentation checks, plus appeal workflows that recover revenue.</p></li>
+          <li><h4>Controlled substances</h4><p>Recordkeeping, inventory reconciliation and diversion monitoring, checked against DEA and state requirements.</p></li>
+          <li><h4>Survey readiness</h4><p>Medication-use policies and day-to-day practice reviewed against accreditation and state board of pharmacy standards.</p></li>
+          <li><h4>Operations and drug spend</h4><p>Purchasing, inventory and waste reviewed to lower drug spend without disrupting patient care.</p></li>
         </ul>
-      </div>
-    </div>
-    <div class="across">
+      </div><div class="across">
       <h3 class="tag gd" style="justify-self:start">Across all four</h3>
       <p><b>Data analytics and outcomes reporting.</b> Claims, drug spend, savings and recoveries in one view, with outcome measures and trend reports your leadership can act on.</p>
     </div>

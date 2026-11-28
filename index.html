@@ -95,6 +95,21 @@ p,figure{margin:0}
 .bar .btn{margin-left:auto}
 }
 @media(max-width:479px){.bar .btn{display:none}}
+.menu{display:none}
+@media(max-width:479px){
+.top.band{position:relative}
+.bar{min-height:60px;padding-block:8px;column-gap:12px}
+.js .menu{display:inline-flex;align-items:center;gap:8px;margin-left:auto;min-height:44px;padding:0 12px;border:1px solid var(--navyline);border-radius:6px;background:none;color:var(--onnavy);font:inherit;font-size:16px;font-weight:600;cursor:pointer}
+.menu svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.menu .i-close,.top.open .menu .i-open{display:none}
+.top.open .menu .i-close{display:inline}
+.menu:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.js .links{display:none}
+.js .top.open .links{display:flex;flex-direction:column;position:absolute;left:0;right:0;top:100%;gap:0;overflow:visible;background:var(--navy);border-bottom:1px solid var(--navyline);padding:0 max(5vw,16px) 8px;box-shadow:0 12px 24px rgba(0,0,0,.25)}
+.js .top.open .links a{min-height:48px;border-top:1px solid var(--navyline)}
+}
+p a[href^="mailto:"]:not(.btn){padding-block:12px}
+.fmeta a{display:inline-flex;align-items:center;min-height:44px}
 
 /* hero */
 .hero{display:grid;gap:32px 64px;align-items:center;grid-template-areas:"text" "pic"}
@@ -276,6 +291,7 @@ input:focus,select:focus,textarea:focus{outline:3px solid var(--focus);outline-o
 .fmeta{display:flex;flex-wrap:wrap;gap:4px 20px;font-size:var(--t4);color:var(--navymute)}
 .fmeta a{color:var(--gold)}
 </style>
+<script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -288,7 +304,8 @@ input:focus,select:focus,textarea:focus{outline:3px solid var(--focus);outline-o
 <header class="top band navyband">
   <div class="wrap bar">
     <a class="mark" href="#top" aria-label="HBL Health, back to top"><svg aria-hidden="true"><use href="#sheaf"/></svg><span><b>HBL</b> <span>Health</span></span></a>
-    <nav class="links" aria-label="Main">
+    <button class="menu" type="button" aria-expanded="false" aria-controls="mainnav"><svg aria-hidden="true" viewBox="0 0 24 24"><path class="i-open" d="M4 7h16M4 12h16M4 17h16"/><path class="i-close" d="M6 6l12 12M18 6L6 18"/></svg><span>Menu</span></button>
+    <nav class="links" id="mainnav" aria-label="Main">
       <a href="#services">Services</a><a href="#approach">Approach</a><a href="#about">About</a><a href="#contact">Contact</a>
     </nav>
     <a class="btn" href="#contact">Request a consultation</a>
@@ -547,6 +564,14 @@ input:focus,select:focus,textarea:focus{outline:3px solid var(--focus);outline-o
 </footer>
 
 <script>
+(function(){var top=document.querySelector('.top'),btn=top&&top.querySelector('.menu'),nav=document.getElementById('mainnav');if(!btn||!nav)return;
+function set(o){top.classList.toggle('open',o);btn.setAttribute('aria-expanded',o?'true':'false');btn.querySelector('span').textContent=o?'Close':'Menu'}
+btn.addEventListener('click',function(){set(!top.classList.contains('open'))});
+nav.addEventListener('click',function(e){if(e.target.closest('a'))set(false)});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&top.classList.contains('open')){set(false);btn.focus()}});
+document.addEventListener('click',function(e){if(top.classList.contains('open')&&!top.contains(e.target))set(false)});
+var mq=matchMedia('(min-width:480px)');if(mq.addEventListener)mq.addEventListener('change',function(e){if(e.matches)set(false)})})();
+
 {
   const $ = id => document.getElementById(id);
   const form = $('cform'), err = $('f-err'), done = $('f-done'), cs = $('f-cs'), again = $('f-open');

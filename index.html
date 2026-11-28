@@ -114,8 +114,21 @@ p,figure{margin:0}
 .shead{display:grid;gap:14px 48px;align-items:end;margin-bottom:clamp(28px,4vw,48px)}
 .shead p{max-width:62ch}
 @media(min-width:860px){.shead{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}}
-.shead.center{display:block;text-align:center;max-width:780px;margin-inline:auto}
-.shead.center p{margin:14px auto 0}
+.flowhead{align-items:center}
+.flowhead h2{margin-bottom:14px}
+.flow{width:100%;max-width:520px;justify-self:center;font-family:inherit;overflow:visible}
+@media(min-width:860px){.shead.flowhead{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(28px,5vw,64px)}.flow{max-width:none}}
+.flow text{font-size:19px;font-weight:700;text-anchor:middle}
+.flow .pn{fill:var(--navy);stroke:var(--navyline);stroke-width:1.5}
+.flow .pg{fill:var(--gold)}
+.flow .tn{fill:var(--onnavy)}
+.flow .tg{fill:var(--ongold)}
+.flow .ln{fill:none;stroke:var(--ink);stroke-width:2.5}
+.flow .ahd{fill:var(--ink)}
+.flow .hand circle{fill:var(--gold)}
+.flow .hk path{fill:none;stroke:#13284a;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.flow .hub{fill:var(--navy);stroke:var(--gold);stroke-width:3}
+.flow .hubmark{color:var(--gold)}
 .areas{display:grid;gap:48px 64px}
 @media(min-width:620px){.areas{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(28px,5vw,64px)}}
 .ahead{display:flex;align-items:center;gap:12px}
@@ -327,9 +340,23 @@ input:focus,select:focus,textarea:focus{outline:3px solid var(--focus);outline-o
 
 <section class="band" id="services" aria-labelledby="sv-h">
   <div class="wrap">
-    <div class="shead center">
-      <h2 id="sv-h">What we audit</h2>
-      <p class="lede">Revenue leaks where these four areas hand off to each other. We look at all of them, with one method, so a fix in one place doesn't open a gap in another.</p>
+    <div class="shead flowhead">
+      <div>
+        <h2 id="sv-h">What we audit</h2>
+        <p class="lede">Revenue leaks where these four areas hand off to each other. We look at all of them, with one method, so a fix in one place doesn't open a gap in another.</p>
+      </div>
+      <svg class="flow" viewBox="0 0 520 250" role="img" aria-label="The four areas hand off to each other in a loop, health plan to denials to pharmacy to drug programs, with HBL checking every handoff">
+        <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="ahd" d="M0 0L10 5L0 10z"/></marker></defs>
+        <g class="ln"><path d="M182 35H338" marker-end="url(#ah)"/><path d="M430 66V184" marker-end="url(#ah)"/><path d="M338 215H182" marker-end="url(#ah)"/><path d="M90 184V66" marker-end="url(#ah)"/></g>
+        <g class="hand"><circle cx="260" cy="35" r="12"/><circle cx="430" cy="125" r="12"/><circle cx="260" cy="215" r="12"/><circle cx="90" cy="125" r="12"/></g>
+        <g class="hk"><path d="M254 35l4 4 8-8M424 125l4 4 8-8M254 215l4 4 8-8M84 125l4 4 8-8"/></g>
+        <circle class="hub" cx="260" cy="125" r="50"/>
+        <use href="#sheaf" x="220" y="83" width="80" height="80" class="hubmark"/>
+        <rect class="pn" x="4" y="10" width="172" height="50" rx="25"/><text class="tn" x="90" y="41">Health plan</text>
+        <rect class="pg" x="344" y="10" width="172" height="50" rx="25"/><text class="tg" x="430" y="41">Denials</text>
+        <rect class="pn" x="344" y="190" width="172" height="50" rx="25"/><text class="tn" x="430" y="221">Pharmacy</text>
+        <rect class="pg" x="4" y="190" width="172" height="50" rx="25"/><text class="tg" x="90" y="221">Drug programs</text>
+      </svg>
     </div>
     <div class="areas">
       <div>

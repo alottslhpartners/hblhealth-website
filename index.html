@@ -114,6 +114,8 @@ p,figure{margin:0}
 .shead{display:grid;gap:14px 48px;align-items:end;margin-bottom:clamp(28px,4vw,48px)}
 .shead p{max-width:62ch}
 @media(min-width:860px){.shead{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}}
+.svhead{--bg:#0a1322;--ink:#f1eadb;--mute:#b7bfce;--line:#22314c;--navy:#10213f;--onnavy:#f1eadb;--navymute:#b9c3d6;--navyline:#2a3f66;--gold:#e0b84f;--goldhi:#ecc865;--focus:#e0b84f;--link:#e0b84f;background:#0a1322;background:light-dark(#0a1322,#0f1a2e);color:var(--ink);margin-top:clamp(24px,3vw,40px)}
+.svhead .shead{margin-bottom:0}
 .flowhead{align-items:center}
 .flowhead h2{margin-bottom:14px}
 .flow{width:100%;max-width:520px;justify-self:center;font-family:inherit;overflow:visible}
@@ -229,7 +231,9 @@ table{border-collapse:collapse;width:100%}
 .edu span{font-size:var(--t4);color:var(--mute)}
 .ten{margin-top:0;display:grid;column-gap:32px}
 @media(min-width:600px){.ten{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.creds{list-style:none;margin-block:clamp(32px,4vw,48px) 0;padding:24px 0 0;border-top:1px solid var(--navyline);display:grid;gap:18px 32px;grid-template-columns:repeat(auto-fit,minmax(14em,1fr))}
+.creds{list-style:none;margin-block:clamp(32px,4vw,48px) 0;padding:24px 0 0;border-top:1px solid var(--navyline);display:grid;gap:18px 32px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:620px){.creds{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:860px){.creds{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .creds li{display:grid;grid-template-columns:20px minmax(0,1fr);column-gap:10px;align-items:start;align-content:start}
 .creds svg{width:20px;height:20px;color:var(--gold);grid-row:1/span 2;margin-top:3px}
 .creds b{color:var(--gold);font-weight:800;line-height:1.35}
@@ -335,10 +339,13 @@ input:focus,select:focus,textarea:focus{outline:3px solid var(--focus);outline-o
     <li><svg aria-hidden="true"><use href="#tick"/></svg><b>Certified Managed Care Pharmacist</b><span>CMCP, Council on Pharmacy Standards</span></li>
     <li><svg aria-hidden="true"><use href="#tick"/></svg><b>Certified AI-Enhanced Pharmacy Strategist</b><span>CAEPS, Council on Pharmacy Standards</span></li>
     <li><svg aria-hidden="true"><use href="#tick"/></svg><b>Both sides of the PBM table</b><span>Sold a managed care firm to a national PBM; managed an academic medical center's pharmacy benefit</span></li>
+    <li><svg aria-hidden="true"><use href="#tick"/></svg><b>Compliance audits</b><span>Hundreds completed</span></li>
+    <li><svg aria-hidden="true"><use href="#tick"/></svg><b>Federal audit support</b><span>Supports hospitals through federal government audits</span></li>
   </ul>
 </section>
 
-<section class="band" id="services" aria-labelledby="sv-h">
+<section id="services" aria-labelledby="sv-h">
+  <div class="band svhead">
   <div class="wrap">
     <div class="shead flowhead">
       <div>
@@ -358,6 +365,10 @@ input:focus,select:focus,textarea:focus{outline:3px solid var(--focus);outline-o
         <rect class="pg" x="4" y="190" width="172" height="50" rx="25"/><text class="tg" x="90" y="221">Drug programs</text>
       </svg>
     </div>
+  </div>
+  </div>
+  <div class="band">
+  <div class="wrap">
     <div class="areas">
       <div>
         <div class="ahead"><svg class="glyph" aria-hidden="true"><use href="#q"/></svg><h3 class="tag nv">Health plan</h3></div>
@@ -405,6 +416,7 @@ input:focus,select:focus,textarea:focus{outline:3px solid var(--focus);outline-o
       <p><b>Data analytics and outcomes reporting.</b> Claims, drug spend, savings and recoveries in one view, with outcome measures and trend reports your leadership can act on.</p>
     </div>
   </div>
+</div>
 </section>
 
 <section class="band wheat" id="approach" aria-labelledby="ap-h">

@@ -222,9 +222,8 @@ table{border-collapse:collapse;width:100%}
 
 /* about */
 .about{display:grid;gap:32px 48px}
-.who{background:var(--navy);color:var(--onnavy);border-radius:6px;overflow:hidden;display:flex;flex-direction:column;align-self:start}
-.who img{display:block;width:100%;height:auto;aspect-ratio:9/10;object-fit:cover;object-position:50% 25%;background:var(--navyline)}
-.who p{padding:18px 22px 22px}
+.who{background:var(--navy);color:var(--onnavy);border-radius:6px;padding:22px;display:flex;flex-direction:column;justify-content:space-between;gap:20px;min-height:240px}
+.who svg{width:150px;height:150px;color:var(--gold)}
 .who b{display:block;font-size:var(--t2);letter-spacing:-.02em;line-height:1.1}
 .who p span{display:block;font-size:var(--t4);color:var(--navymute)}
 .who p .post{color:var(--gold);font-weight:800;font-size:var(--t3);margin-top:4px}
@@ -242,9 +241,6 @@ table{border-collapse:collapse;width:100%}
 .about2{display:grid;gap:40px 64px;margin-top:clamp(40px,5vw,64px)}
 @media(min-width:900px){.about2{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}}
 .edu ul{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
-.adv{margin-top:clamp(40px,5vw,64px);padding-top:clamp(32px,4vw,48px);border-top:1px solid var(--line)}
-@media(max-width:999px){.adv{padding-top:0;border-top:0}}
-.adv .bio h3{font-size:clamp(21px,2.2vw,25px);line-height:1.15;letter-spacing:-.015em;margin-bottom:14px}
 .edu li{display:grid;gap:2px;padding:14px 0;border-bottom:1px solid var(--line)}
 .edu b{font-weight:800}
 .edu span{font-size:var(--t4);color:var(--mute)}
@@ -258,7 +254,7 @@ table{border-collapse:collapse;width:100%}
 .creds b{color:var(--gold);font-weight:800;line-height:1.35}
 .creds span{font-size:var(--t4);color:var(--navymute)}
 @media(min-width:1000px){.about{grid-template-columns:260px minmax(0,1.3fr) minmax(0,1fr)}}
-@media(max-width:999px){.who{flex-direction:row;align-items:center;gap:18px;padding:14px}.who img{width:96px;height:96px;aspect-ratio:1;border-radius:4px;flex:none}.who p{padding:0}}
+@media(max-width:999px){.who{flex-direction:row;align-items:center;justify-content:flex-start;min-height:0}.who svg{width:84px;height:84px}}
 
 /* contact */
 .cgrid{display:grid;gap:32px 64px;align-items:start}
@@ -480,7 +476,7 @@ input:focus,select:focus,textarea:focus{outline:3px solid var(--focus);outline-o
 <section class="band" id="about" aria-labelledby="ab-h">
   <div class="wrap">
     <div class="about">
-      <div class="who"><img src="aaron-lott.jpg" width="520" height="578" alt="Portrait of Aaron Lott" loading="lazy" decoding="async"><p><b>Aaron Lott</b><span class="post">PharmD, CMCP, CAEPS</span><span>Founder and principal</span></p></div>
+      <div class="who"><svg aria-hidden="true"><use href="#sheaf"/></svg><p><b>Aaron Lott</b><span class="post">PharmD, CMCP, CAEPS</span><span>Founder and principal</span></p></div>
       <div class="bio">
         <h2 id="ab-h">A pharmacist who has worked every side of the table</h2>
         <p>Aaron Lott finds the money healthcare leaves on the table. A pharmacist who has served hospitals for decades, he reads a contract and a claim with the same care.</p>
@@ -514,21 +510,6 @@ input:focus,select:focus,textarea:focus{outline:3px solid var(--focus);outline-o
           <li><h4>Sized for small teams</h4><p>Fixed-scope engagements a critical access hospital or a mid-size employer can approve, with deliverables your staff can keep running.</p></li>
           <li><h4>On your side of the table</h4><p>We are engaged by the plan sponsor or the hospital, and our job is to hold vendors and payers to what they agreed.</p></li>
           <li><h4>An inside view of PBMs</h4><p>He has seen PBM contracts from both sides of the table, so he knows how they are priced and where to look.</p></li>
-        </ul>
-      </div>
-    </div>
-    <div class="about adv" aria-labelledby="kl-h">
-      <div class="who"><img src="kimberly-lott.jpg" width="362" height="402" alt="Portrait of Kimberly Lott" loading="lazy" decoding="async"><p><b>Kimberly Lott</b><span class="post">RN</span><span>Clinical advisor</span></p></div>
-      <div class="bio">
-        <h3 id="kl-h">A nurse who has led infusion and oncology teams</h3>
-        <p>Kimberly Lott is an experienced registered nurse who advises HBL's clinical and care coordination projects. She has held supervisory roles in ambulatory infusion and oncology.</p>
-      </div>
-      <div class="edu">
-        <h3>Where we rely on her</h3>
-        <ul>
-          <li><b>Patient access</b></li>
-          <li><b>Working with providers</b></li>
-          <li><b>Clinical staff dynamics</b></li>
         </ul>
       </div>
     </div>

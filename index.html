@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HBL Health</title>
+<meta name="description" content="HBL Health is a pharmacist-led consulting firm for pharmacy benefit claims and contract audits and hospital pharmacy and 340B compliance, working with self-funded employers, health systems and hospitals.">
+<link rel="canonical" href="https://hblhealth.org/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://hblhealth.org/">
+<meta property="og:title" content="HBL Health">
+<meta property="og:description" content="Pharmacy benefit audits and healthcare compliance, led by a pharmacist.">
+<meta name="theme-color" content="#00a86b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2300a86b'/%3E%3Cpath d='M8 17l5 5 11-12' fill='none' stroke='%2304140d' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800;900&display=swap">
+<style>
+/* VOICE   calm and exact: a pharmacist's audit firm for hospital and benefits leaders; few hues, fine detail
+   IDEA    a medicine box and an auditor's test-claim worksheet: flat colour blocks, ticked rows, one flagged finding
+   PICTURE full-width test-claim worksheet on an emerald field, four claims ticked, one finding highlighted in pink
+   COLOUR  white ground, near-black ink, emerald #00a86b fields, pale pink #ffd6e0 for findings and the contact block
+   TYPE    Schibsted Grotesk 800 for display, Schibsted Grotesk 400/700 for text
+   LAYOUT  laptop: headline across the top, intro and actions beneath, worksheet full width below; phone: stacked, worksheet rows become cards */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#04140d);
+--ink:light-dark(#08140f,#e6f2ec);
+--mute:light-dark(#3f4f47,#a7bcb1);
+--line:light-dark(#d5e1db,#1d382c);
+--edge:light-dark(#7a8b83,#4f6e60);
+--em:light-dark(#007a4e,#3fd69c);
+--field:light-dark(#00a86b,#0b4a32);
+--onfield:light-dark(#04140d,#e6f2ec);
+--drop:light-dark(#007f51,#021009);
+--sheet:light-dark(#ffffff,#06190f);
+--pink:light-dark(#ffd6e0,#3b1520);
+--onpink:light-dark(#2a0a13,#ffd6e0);
+--flag:light-dark(#b0123b,#ff8fab);
+--pdrop:light-dark(#efa9bc,#22090f);
+--t1:clamp(34px,5vw,52px);--t2:clamp(26px,3vw,34px);--t3:17px;--t4:14px}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+@supports not (color:light-dark(#fff,#000)){:root{--bg:#fff;--ink:#08140f;--mute:#3f4f47;--line:#d5e1db;--edge:#7a8b83;--em:#007a4e;--field:#00a86b;--onfield:#04140d;--drop:#007f51;--sheet:#fff;--pink:#ffd6e0;--onpink:#2a0a13;--flag:#b0123b;--pdrop:#efa9bc}}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 var(--t3)/1.6 "Schibsted Grotesk",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:var(--em);text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--em);outline-offset:3px}
+h1,h2,h3,h4{margin:0;font-weight:800;line-height:1.05;letter-spacing:-.02em;text-wrap:balance}
+h1{font-size:var(--t1)}
+h2{font-size:var(--t2)}
+h3,h4{font-size:var(--t3);line-height:1.3;letter-spacing:-.005em}
+p,figure{margin:0}
+.wrap{max-width:1240px;margin-inline:auto}
+.band{padding-block:clamp(44px,6vw,88px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.lede{color:var(--mute);max-width:62ch}
+.skip{position:absolute;left:-9999px;top:8px;z-index:20;background:var(--bg);color:var(--ink);padding:10px 14px;border-radius:6px}
+.skip:focus{left:16px}
+
+/* header */
+.top.band{padding-block:0;background:var(--bg);border-bottom:1px solid var(--line);z-index:10}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:0 28px;min-height:72px}
+.mark{display:inline-flex;align-items:center;gap:8px;min-height:44px;color:var(--ink);text-decoration:none;font-weight:800;font-size:20px;letter-spacing:-.01em}
+.mark b{background:var(--field);color:var(--onfield);font-weight:900;padding:3px 8px 2px;border-radius:3px}
+.links{display:flex;gap:24px;margin-left:auto}
+.links a{display:inline-flex;align-items:center;min-height:44px;color:var(--ink);text-decoration:none;font-weight:500}
+.links a:hover{color:var(--em);text-decoration:underline}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border:2px solid var(--ink);border-radius:6px;background:var(--ink);color:var(--bg);font:inherit;font-weight:700;text-decoration:none;cursor:pointer;white-space:nowrap}
+.btn:hover{background:var(--em);border-color:var(--em);color:var(--bg)}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn.ghost:hover{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.bar .btn{min-height:44px;padding:0 16px}
+@media(min-width:900px){.top.band{position:sticky;top:0}}
+@media(max-width:899px){
+.bar{padding-block:6px}
+.links{order:3;flex:0 0 100%;margin:0;overflow-x:auto;scrollbar-width:none;gap:22px}
+.links a{flex:none}
+.bar .btn{margin-left:auto}
+}
+@media(max-width:479px){.bar .btn{display:none}}
+
+/* hero */
+.hero.band{padding-bottom:clamp(28px,3.5vw,48px)}
+.hrow{display:grid;gap:20px 48px;margin-top:24px;align-items:end}
+.ctas{display:flex;flex-wrap:wrap;gap:12px}
+@media(min-width:820px){.hrow{grid-template-columns:minmax(0,1fr) auto}}
+
+/* worksheet */
+.field{background:var(--field);color:var(--onfield)}
+.ws.band{padding-top:clamp(28px,3.5vw,48px);padding-bottom:clamp(36px,5vw,64px)}
+.sheet{background:var(--sheet);color:var(--ink);border-radius:6px;box-shadow:10px 10px 0 var(--drop);overflow:hidden}
+.wsh{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 24px;padding:18px 24px;border-bottom:2px solid var(--ink)}
+.wsh p b{font-weight:800}
+.wsh p span{color:var(--mute);margin-left:10px}
+.tally{display:flex;flex-wrap:wrap;gap:4px 20px;list-style:none;margin:0;padding:0;color:var(--mute);font-size:var(--t4)}
+.tally b{color:var(--ink);font-size:var(--t3);font-weight:800;margin-right:5px}
+.tally .tf b{color:var(--flag)}
+table{border-collapse:collapse;width:100%}
+.wst th{text-align:left;font-size:var(--t4);font-weight:700;color:var(--mute);padding:12px 24px;border-bottom:1px solid var(--line)}
+.wst td{padding:15px 24px;border-bottom:1px solid var(--line);vertical-align:middle}
+.wst tbody tr:last-child td{border-bottom:0}
+.wst .sc{font-weight:700}
+.wst .st{width:1%;white-space:nowrap}
+.ok,.fd{display:inline-flex;align-items:center;gap:6px;font-size:var(--t4);font-weight:800;border-radius:999px;padding:4px 12px}
+.ok{color:var(--em);padding-left:0}
+.ok svg{width:18px;height:18px}
+.fd{background:var(--flag);color:var(--sheet)}
+.wst tr.bad td{background:var(--pink);color:var(--onpink);border-bottom:0}
+.wst tr.note td{background:var(--pink);color:var(--onpink);padding-top:0;font-size:var(--t4)}
+.ws figcaption{margin-top:22px;font-size:var(--t4)}
+@media(prefers-reduced-motion:no-preference){.st>span{animation:stamp .45s cubic-bezier(.2,.8,.3,1.2) both;animation-delay:calc(var(--i)*.15s + .3s)}}
+@keyframes stamp{from{opacity:0;transform:scale(1.7) rotate(-10deg)}to{opacity:1;transform:none}}
+@media(max-width:640px){
+.wsh{padding:14px 16px}
+.wsh p span{display:block;margin:0}
+.wst,.wst tbody{display:block}
+.wst thead{display:none}
+.wst tr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:12px 16px;border-bottom:1px solid var(--line)}
+.wst tbody tr:last-child{border-bottom:0}
+.wst td,.wst tbody tr:last-child td{display:block;padding:0;border:0}
+.wst .sc{grid-area:1/1}
+.wst .st{grid-area:1/2;width:auto}
+.wst td[data-l]{grid-column:1/-1;font-size:var(--t4);color:var(--mute)}
+.wst td[data-l]::before{content:attr(data-l) ": ";font-weight:700;color:var(--ink)}
+.wst tr.bad{background:var(--pink);border-bottom:0}
+.wst tr.bad td,.wst tr.bad td::before{background:none;color:var(--onpink)}
+.wst tr.note{display:block;background:var(--pink);padding:2px 16px 14px}
+.wst tr.note td{background:none;padding:0}
+}
+
+/* sections */
+.shead{display:grid;gap:14px 48px;align-items:end;margin-bottom:clamp(28px,4vw,48px)}
+.shead p{max-width:62ch}
+@media(min-width:860px){.shead{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}}
+.prac{display:grid;gap:48px 64px}
+@media(min-width:860px){.prac{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.tag{display:inline-block;padding:7px 12px 6px;border-radius:4px}
+.tag.em{background:var(--field);color:var(--onfield)}
+.tag.dk{background:var(--ink);color:var(--bg)}
+.aud{margin-top:12px;color:var(--mute);font-size:var(--t4)}
+.svc,.ten{list-style:none;margin:18px 0 0;padding:0;border-top:2px solid var(--ink)}
+.svc li,.ten li{padding:20px 0;border-bottom:1px solid var(--line)}
+.svc h4,.ten h3{margin-bottom:6px}
+.svc p,.ten p{color:var(--mute)}
+
+/* approach route */
+.route{list-style:none;margin:0;padding:0;display:grid}
+.route li{position:relative;display:grid;grid-template-columns:44px minmax(0,1fr);column-gap:18px;padding-bottom:32px}
+.route li:last-child{padding-bottom:0}
+.route li:not(:last-child)::after{content:"";position:absolute;left:20px;top:44px;bottom:0;width:4px;background:var(--onfield)}
+.stn{grid-row:1/span 2;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--sheet);color:var(--ink);border:3px solid var(--onfield);font-weight:800}
+.route li:last-child .stn{background:var(--onfield);color:var(--field)}
+.route h3{display:flex;align-items:center;min-height:44px}
+.route p{grid-column:2;margin-top:4px}
+@media(min-width:900px){
+.route{grid-template-columns:repeat(4,minmax(0,1fr))}
+.route li{display:block;padding:0 32px 0 0}
+.route li:last-child{padding-right:0}
+.route li:not(:last-child)::after{left:44px;right:0;top:20px;bottom:auto;width:auto;height:4px}
+.route h3{display:block;min-height:0;margin-top:18px}
+.route p{margin-top:8px}
+}
+
+/* about */
+.about{display:grid;gap:32px 48px}
+.who{background:var(--field);color:var(--onfield);border-radius:6px;padding:24px;display:flex;flex-direction:column;justify-content:space-between;gap:24px;min-height:220px}
+.mono{font-size:var(--t1);font-weight:900;line-height:1;letter-spacing:-.03em}
+.who b{display:block}
+.who p span{font-size:var(--t4)}
+.bio h2{margin-bottom:20px}
+.bio p+p{margin-top:14px}
+.plead{margin-top:16px}
+.plead b{font-weight:800}
+.nw{white-space:nowrap}
+.ten{margin-top:0}
+@media(min-width:1000px){.about{grid-template-columns:240px minmax(0,1.25fr) minmax(0,1fr)}}
+@media(max-width:999px){.who{flex-direction:row;align-items:flex-end;min-height:0}}
+
+/* contact */
+.pinkf{background:var(--pink);color:var(--onpink)}
+.cgrid{display:grid;gap:32px 64px;align-items:start}
+@media(min-width:900px){.cgrid{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}}
+.cin p{margin-top:16px;max-width:46ch}
+.cin a{color:inherit;font-weight:700}
+.cform{padding:clamp(20px,3vw,32px);box-shadow:10px 10px 0 var(--pdrop);display:grid;gap:18px;overflow:visible}
+.row2{display:grid;gap:18px}
+@media(min-width:560px){.row2{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.fld{display:grid;gap:6px}
+.fld label{font-weight:700;font-size:var(--t4)}
+.fld small{font-weight:400;color:var(--mute);font-size:var(--t4);margin-left:6px}
+input,select,textarea{width:100%;min-height:48px;padding:11px 12px;font:inherit;font-size:16px;color:var(--ink);background:var(--sheet);border:1.5px solid var(--edge);border-radius:6px}
+select{appearance:none;padding-right:40px}
+textarea{resize:vertical;min-height:132px}
+input:focus,select:focus,textarea:focus{outline:3px solid var(--em);outline-offset:1px;border-color:var(--em)}
+[aria-invalid=true]{border-color:var(--flag)}
+.selw{position:relative;display:block}
+.selw::after{content:"";position:absolute;right:17px;top:50%;width:8px;height:8px;border-right:2px solid var(--ink);border-bottom:2px solid var(--ink);transform:translateY(-70%) rotate(45deg);pointer-events:none}
+.err{color:var(--flag);font-weight:700;font-size:var(--t4)}
+.cform>.btn{justify-self:start}
+.done{display:grid;gap:12px;padding-top:18px;border-top:1px solid var(--line)}
+.acts{display:flex;flex-wrap:wrap;gap:12px}
+.cs{font-size:var(--t4);color:var(--mute);min-height:1.4em}
+
+/* footer */
+.foot.band{padding-block:28px;border-top:1px solid var(--line)}
+.fgrid{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 32px}
+.fnav{display:flex;flex-wrap:wrap;gap:0 22px}
+.fnav a{display:inline-flex;align-items:center;min-height:44px;color:var(--ink);text-decoration:none}
+.fnav a:hover{text-decoration:underline}
+.fmeta{display:flex;flex-wrap:wrap;gap:4px 20px;font-size:var(--t4);color:var(--mute)}
+.fmeta a{color:inherit}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="tick" viewBox="0 0 16 16"><path d="M2.5 8.6l3.6 3.4 7.4-8.2" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol></svg>
+
+<header class="top band">
+  <div class="wrap bar">
+    <a class="mark" href="#top" aria-label="HBL Health, back to top"><b>HBL</b>Health</a>
+    <nav class="links" aria-label="Main">
+      <a href="#services">Services</a><a href="#approach">Approach</a><a href="#about">About</a><a href="#contact">Contact</a>
+    </nav>
+    <a class="btn" href="#contact">Request a consultation</a>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero band">
+  <div class="wrap">
+    <h1>Pharmacy benefit audits and healthcare compliance, led by a pharmacist</h1>
+    <div class="hrow">
+      <p class="lede">We check what your PBM and your pharmacy operations actually do against your contracts, plan design and the rules that apply. Then we help you fix what we find.</p>
+      <div class="ctas"><a class="btn" href="#contact">Request a consultation</a><a class="btn ghost" href="#services">See what we audit</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="ws band field" aria-label="Example of a claims and contract audit">
+  <figure class="wrap">
+    <div class="sheet">
+      <div class="wsh">
+        <p><b>Claims and contract audit</b><span>Self-funded employer plan, 12 months of claims</span></p>
+        <ul class="tally"><li><b>5</b>items tested</li><li><b>4</b>match</li><li class="tf"><b>1</b>finding</li></ul>
+      </div>
+      <table class="wst">
+        <thead><tr><th scope="col">Audit item</th><th scope="col">Contract</th><th scope="col">Actual</th><th scope="col">Status</th></tr></thead>
+        <tbody>
+          <tr><td class="sc">Brand drugs, 30-day retail</td><td data-l="Contract"><span class="nw">AWP &minus; 19%</span>, <span class="nw">$1.00 fee</span></td><td data-l="Actual"><span class="nw">AWP &minus; 19%</span>, <span class="nw">$1.00 fee</span></td><td class="st"><span class="ok" style="--i:0"><svg aria-hidden="true"><use href="#tick"/></svg>Match</span></td></tr>
+          <tr><td class="sc">Brand drugs, 90-day mail</td><td data-l="Contract"><span class="nw">AWP &minus; 24%</span>, <span class="nw">$0 fee</span></td><td data-l="Actual"><span class="nw">AWP &minus; 24%</span>, <span class="nw">$0 fee</span></td><td class="st"><span class="ok" style="--i:1"><svg aria-hidden="true"><use href="#tick"/></svg>Match</span></td></tr>
+          <tr class="bad"><td class="sc">Specialty drugs</td><td data-l="Contract"><span class="nw">AWP &minus; 21%</span></td><td data-l="Actual"><span class="nw">AWP &minus; 17%</span></td><td class="st"><span class="fd" style="--i:2">Finding</span></td></tr>
+          <tr class="note"><td colspan="4">The specialty discount fell short of the contract guarantee. Overpayment totaled claim by claim and sent to the PBM for recovery.</td></tr>
+          <tr><td class="sc">Rebates</td><td data-l="Contract">100% passed through</td><td data-l="Actual">100% passed through</td><td class="st"><span class="ok" style="--i:3"><svg aria-hidden="true"><use href="#tick"/></svg>Match</span></td></tr>
+          <tr><td class="sc">Member eligibility</td><td data-l="Contract">Active members only</td><td data-l="Actual">Active members only</td><td class="st"><span class="ok" style="--i:4"><svg aria-hidden="true"><use href="#tick"/></svg>Match</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <figcaption>Illustrative example. Every engagement starts from your own contracts and plan documents.</figcaption>
+  </figure>
+</section>
+
+<section class="band" id="services" aria-labelledby="sv-h">
+  <div class="wrap">
+    <div class="shead">
+      <h2 id="sv-h">What we audit</h2>
+      <p class="lede">Two practices, one method: check what is actually happening against what was agreed or required, then close the gap.</p>
+    </div>
+    <div class="prac">
+      <div>
+        <h3 class="tag em">Pharmacy benefits</h3>
+        <p class="aud">For self-funded employers and health system plans</p>
+        <p class="plead"><b>Claims and contract compliance audits.</b> We test what your PBM actually charged against what your contract promises, and put a dollar figure on every variance.</p>
+        <ul class="svc">
+          <li><h4>Pricing guarantees</h4><p>Brand, generic, specialty and mail-order discounts and dispensing fees, checked claim by claim and against the contract's effective-rate guarantees.</p></li>
+          <li><h4>Rebates</h4><p>Rebate guarantees and pass-through terms reconciled against what the PBM reported and paid to the plan.</p></li>
+          <li><h4>Plan design and eligibility</h4><p>Copays, deductibles, exclusions and member eligibility applied the way your plan documents say.</p></li>
+          <li><h4>Performance guarantees</h4><p>The service levels and reporting your contract promises, with the credits owed wherever they were missed.</p></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="tag dk">Hospital pharmacy and 340B</h3>
+        <p class="aud">For hospitals and health systems, including rural and critical access hospitals</p>
+        <p class="plead"><b>Pharmacist-led compliance reviews.</b> We find the gaps before a HRSA audit, a DEA inspection or an accreditation survey does.</p>
+        <ul class="svc">
+          <li><h4>340B program</h4><p>Eligibility, patient definition, duplicate discount controls, contract pharmacy oversight and the records a HRSA audit asks for.</p></li>
+          <li><h4>Controlled substances</h4><p>Recordkeeping, inventory reconciliation and diversion monitoring, checked against DEA and state requirements.</p></li>
+          <li><h4>Survey readiness</h4><p>Medication-use policies and day-to-day practice reviewed against accreditation and state board of pharmacy standards.</p></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band field" id="approach" aria-labelledby="ap-h">
+  <div class="wrap">
+    <div class="shead">
+      <h2 id="ap-h">How an audit works</h2>
+      <p>The same four steps whether we are auditing PBM claims, a rebate contract or a 340B program.</p>
+    </div>
+    <ol class="route">
+      <li><span class="stn" aria-hidden="true">1</span><h3>Write down what correct looks like</h3><p>Contract terms, plan documents and regulations become a written list of expected results before any testing starts.</p></li>
+      <li><span class="stn" aria-hidden="true">2</span><h3>Test against it</h3><p>Paid-claim data, rebate reports, pharmacy records and workflow walk-throughs show where practice departs from the standard.</p></li>
+      <li><span class="stn" aria-hidden="true">3</span><h3>Prove every finding</h3><p>Each finding is traced to the record that shows it and the rule it breaks, then given a named owner. Findings with money or compliance at stake get two sign-offs.</p></li>
+      <li><span class="stn" aria-hidden="true">4</span><h3>Fix it and keep it fixed</h3><p>Recoveries and corrections are tracked to completion, and every change goes into a permanent audit record and the training your team uses.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="band" id="about" aria-labelledby="ab-h">
+  <div class="wrap about">
+    <div class="who"><span class="mono" aria-hidden="true">AL</span><p><b>Aaron Lott</b><span>Founder and principal</span></p></div>
+    <div class="bio">
+      <h2 id="ab-h">Founded by a hospital pharmacist</h2>
+      <p>Aaron Lott has spent decades as a pharmacist serving hospitals. He started HBL Health to give hospitals, and the employers and plans that pay for care, an auditor who understands how medications are prescribed, dispensed, billed and covered, and who reads the contract and the claim with the same care.</p>
+      <p>He also builds governed AI tools for audit work: software that handles the volume of claims and records, while a named person approves every finding.</p>
+    </div>
+    <ul class="ten">
+      <li><h3>Pharmacist judgment</h3><p>Claims, formularies and medication workflows are reviewed by a pharmacist who has worked them from the inside.</p></li>
+      <li><h3>On your side of the table</h3><p>We are engaged by the plan sponsor or the hospital, and our job is to hold vendors to what they agreed.</p></li>
+      <li><h3>Sized for small teams</h3><p>Fixed-scope engagements a critical access hospital or a mid-size employer can approve, with deliverables your staff can keep running after we leave.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="band pinkf" id="contact" aria-labelledby="ct-h">
+  <div class="wrap cgrid">
+    <div class="cin">
+      <h2 id="ct-h">Request a consultation</h2>
+      <p>Tell us about the plan, contract or program you want reviewed, and we will follow up to set up a call.</p>
+      <p>Prefer email? Write to <a href="mailto:alott@hblhealth.org">alott@hblhealth.org</a>.</p>
+    </div>
+    <form class="sheet cform" id="cform" action="mailto:alott@hblhealth.org" method="post" enctype="text/plain" novalidate>
+      <div class="row2">
+        <p class="fld"><label for="f-name">Name</label><input id="f-name" name="name" autocomplete="name" required></p>
+        <p class="fld"><label for="f-org">Organization<small>optional</small></label><input id="f-org" name="organization" autocomplete="organization"></p>
+      </div>
+      <div class="row2">
+        <p class="fld"><label for="f-email">Work email</label><input id="f-email" name="email" type="email" autocomplete="email" required></p>
+        <p class="fld"><label for="f-topic">Topic</label><span class="selw"><select id="f-topic" name="topic">
+          <option>Not sure yet</option>
+          <option>PBM claims and contract audit</option>
+          <option>340B program review</option>
+          <option>Controlled substances</option>
+          <option>Survey readiness</option>
+        </select></span></p>
+      </div>
+      <p class="fld"><label for="f-msg">What would you like reviewed?</label><textarea id="f-msg" name="message" rows="5" required></textarea></p>
+      <p class="err" id="f-err" role="alert" hidden></p>
+      <button class="btn" type="submit">Email this request</button>
+      <div class="done" id="f-done" hidden>
+        <p>Your email app should open with this request addressed to alott@hblhealth.org. If it didn't, open it again or copy the request and send it yourself.</p>
+        <div class="acts"><a class="btn ghost" id="f-open" href="mailto:alott@hblhealth.org">Open email again</a><button class="btn ghost" id="f-copy" type="button">Copy request</button></div>
+        <p class="cs" id="f-cs" aria-live="polite"></p>
+      </div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="foot band">
+  <div class="wrap fgrid">
+    <a class="mark" href="#top" aria-label="HBL Health, back to top"><b>HBL</b>Health</a>
+    <nav class="fnav" aria-label="Footer"><a href="#services">Services</a><a href="#approach">Approach</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+    <p class="fmeta"><a href="mailto:alott@hblhealth.org">alott@hblhealth.org</a><span>Overland Park, Kansas</span><span>© 2026 HBL Health</span></p>
+  </div>
+</footer>
+
+<script>
+{
+  const $ = id => document.getElementById(id);
+  const form = $('cform'), err = $('f-err'), done = $('f-done'), cs = $('f-cs'), again = $('f-open');
+  const TO = 'alott@hblhealth.org';
+  const ids = ['f-name', 'f-org', 'f-email', 'f-topic', 'f-msg'];
+  let body = '';
+
+  const fill = d => {
+    const v = d && d.form;
+    if (!v) return;
+    for (const id of ids) if (typeof v[id] === 'string') $(id).value = v[id];
+  };
+  const hot = window.claude && window.claude.hot;
+  if (hot && hot.snapshot) hot.snapshot(() => ({ form: Object.fromEntries(ids.map(id => [id, $(id).value])) }));
+  if (hot && hot.ready) hot.ready(fill); else fill(hot && hot.data);
+
+  const validEmail = s => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s);
+  const blocked = 'Copying is blocked here. Select your message above and copy it instead.';
+
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const v = Object.fromEntries(ids.map(id => [id, $(id).value.trim()]));
+    const checks = [
+      ['f-name', !v['f-name'], 'your name'],
+      ['f-email', !validEmail(v['f-email']), 'a valid email address'],
+      ['f-msg', !v['f-msg'], 'what you would like reviewed']
+    ];
+    const miss = [];
+    for (const [id, bad, label] of checks) {
+      $(id).setAttribute('aria-invalid', String(bad));
+      if (bad) miss.push(label);
+    }
+    if (miss.length) {
+      const list = miss.length > 1 ? miss.slice(0, -1).join(', ') + ' and ' + miss[miss.length - 1] : miss[0];
+      err.textContent = 'Add ' + list + ' to continue.';
+      err.hidden = false;
+      done.hidden = true;
+      $(checks.find(c => c[1])[0]).focus();
+      return;
+    }
+    err.hidden = true;
+    body = ['Name: ' + v['f-name'], 'Organization: ' + (v['f-org'] || 'Not given'), 'Email: ' + v['f-email'], 'Topic: ' + v['f-topic'], '', v['f-msg']].join('\n');
+    const href = 'mailto:' + TO + '?subject=' + encodeURIComponent('Consultation request: ' + v['f-topic']) + '&body=' + encodeURIComponent(body);
+    again.href = href;
+    cs.textContent = '';
+    done.hidden = false;
+    try { window.location.href = href; } catch (x) {}
+  });
+
+  $('f-copy').addEventListener('click', () => {
+    const text = 'To: ' + TO + '\n\n' + body;
+    try {
+      navigator.clipboard.writeText(text).then(
+        () => { cs.textContent = 'Request copied. Paste it into an email to ' + TO + '.'; },
+        () => { cs.textContent = blocked; }
+      );
+    } catch (x) { cs.textContent = blocked; }
+  });
+}
+</script>
+</body>
+</html>

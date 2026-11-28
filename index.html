@@ -115,7 +115,7 @@ p,figure{margin:0}
 .shead p{max-width:62ch}
 @media(min-width:860px){.shead{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}}
 .areas{display:grid;gap:48px 64px}
-@media(min-width:860px){.areas{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:620px){.areas{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(28px,5vw,64px)}}
 .ahead{display:flex;align-items:center;gap:12px}
 .ahead svg{width:30px;height:30px;flex:none}
 .tag{display:inline-block;padding:7px 12px 6px;border-radius:4px}
@@ -350,8 +350,6 @@ input:focus,select:focus,textarea:focus{outline:3px solid var(--focus);outline-o
           <li><h4>Prevention and appeals</h4><p>Front-end eligibility, authorization and documentation checks, plus appeal workflows that recover revenue.</p></li>
         </ul>
       </div>
-    </div>
-    
       <div>
         <div class="ahead"><svg class="glyph" aria-hidden="true" style="transform:rotate(270deg)"><use href="#q"/></svg><h3 class="tag gd">Drug programs</h3></div>
         <p class="aud">For hospitals, cancer centers and health systems</p>
@@ -370,7 +368,9 @@ input:focus,select:focus,textarea:focus{outline:3px solid var(--focus);outline-o
           <li><h4>Survey readiness</h4><p>Medication-use policies and day-to-day practice reviewed against accreditation and state board of pharmacy standards.</p></li>
           <li><h4>Operations and drug spend</h4><p>Purchasing, inventory and waste reviewed to lower drug spend without disrupting patient care.</p></li>
         </ul>
-      </div><div class="across">
+      </div>
+    </div>
+    <div class="across">
       <h3 class="tag gd" style="justify-self:start">Across all four</h3>
       <p><b>Data analytics and outcomes reporting.</b> Claims, drug spend, savings and recoveries in one view, with outcome measures and trend reports your leadership can act on.</p>
     </div>
